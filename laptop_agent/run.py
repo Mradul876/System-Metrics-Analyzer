@@ -41,7 +41,7 @@ def run() -> None:
                 print(f"\n[{time.strftime('%H:%M:%S')}] Metrics submitted. Recommendations:")
                 for rec in recs:
                     sev = rec.get("severity", "info").upper()
-                    print(f"  [{sev}] {rec.get('title')} — {rec.get('description')[:80]}…")
+                    print(f"  [{sev}] {rec.get('title')} — {rec.get('description', '')[:80]}…")
             else:
                 print(f"[WARN] Backend responded {resp.status_code}: {resp.text[:120]}")
         except requests.exceptions.ConnectionError:

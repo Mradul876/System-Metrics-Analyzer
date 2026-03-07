@@ -33,7 +33,7 @@ def normalize_payload(data: Dict[str, Any]) -> MetricPayload:
         if value is not None:
             setattr(payload, field, max(0.0, float(value)))
 
-    # normalise device_type
+    # normalize device_type
     if payload.device_type not in VALID_DEVICE_TYPES:
         payload.device_type = "laptop"
 

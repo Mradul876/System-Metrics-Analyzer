@@ -4,6 +4,7 @@ FastAPI entry point for the Universal Performance Recommender backend.
 
 import logging
 from contextlib import asynccontextmanager
+from datetime import datetime, timezone
 from typing import List
 from uuid import UUID
 
@@ -148,7 +149,6 @@ def submit_metrics(raw_payload: MetricPayload, db: Session = Depends(get_db)):
         device.os = payload.os or device.os
         device.os_version = payload.os_version or device.os_version
         device.hostname = payload.hostname or device.hostname
-        from datetime import datetime, timezone
         device.last_seen = datetime.now(timezone.utc)
 
     # Store snapshot
